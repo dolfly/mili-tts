@@ -29,12 +29,12 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 [[package]]
 name = "chibi-core"
 version = "0.1.0"
-source = "git+https://github.com/kevinzhow/chibi_tts_flutter.git?rev=114bf3142e45d5c21ad97385ec8c7d8a7a0c151d#114bf3142e45d5c21ad97385ec8c7d8a7a0c151d"
+source = "git+https://github.com/kevinzhow/chibi_tts_flutter.git?rev=025bf301ebbef8c6393328d8d6e7eb2060763461#025bf301ebbef8c6393328d8d6e7eb2060763461"
 
 [[package]]
 name = "chibi-tts"
 version = "0.1.0"
-source = "git+https://github.com/kevinzhow/chibi_tts_flutter.git?rev=114bf3142e45d5c21ad97385ec8c7d8a7a0c151d#114bf3142e45d5c21ad97385ec8c7d8a7a0c151d"
+source = "git+https://github.com/kevinzhow/chibi_tts_flutter.git?rev=025bf301ebbef8c6393328d8d6e7eb2060763461#025bf301ebbef8c6393328d8d6e7eb2060763461"
 dependencies = [
  "chibi-core",
  "wasm-bindgen",
