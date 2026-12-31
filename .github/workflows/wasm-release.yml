@@ -82,6 +82,14 @@ jobs:
     permissions:
       contents: write
     steps:
+      # `gh release create --generate-notes` runs git under the hood, so the
+      # workspace must be a checkout (this job is only reachable on a real tag
+      # push, where the PR path never exercises it). Full history lets gh pick
+      # the previous release for the generated notes.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - uses: actions/download-artifact@v4
         with:
           name: mili-web-wasm
