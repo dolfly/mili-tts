@@ -16,10 +16,12 @@ can pin a concrete version and checksum instead of building from source.
 ### Added
 
 - `scripts/build-wasm.mjs`: builds the two WebAssembly variants of `mili-web`
-  without needing the model files (weights load at runtime). Emits
-  `simd128/mili_web_bg.wasm` (+ glue `mili_web.js`) and
-  `relaxed-simd/mili_web_bg.wasm` (+ glue `mili_web.js`) plus a
-  `checksums.sha256`. The cargo and wasm-bindgen invocations match upstream
+  without needing the model files (weights load at runtime). Emits flat under
+  `dist/` `mili_web_simd128_bg.wasm` + `mili_web_simd128.js` and
+  `mili_web_relaxed-simd_bg.wasm` + `mili_web_relaxed-simd.js`, plus a
+  `checksums.sha256`. Each pair is variant-named via `wasm-bindgen --out-name` so
+  the GitHub Release can attach them side by side and the glue references its own
+  `*_bg.wasm`. The cargo and wasm-bindgen invocations match upstream
   `web/build.mjs`, so the variants stay aligned with what the demo page serves.
 - `Makefile` with `wasm` (both variants) and `native` (builds the native
   `zh-frontend` binary with `-C target-cpu=native`) targets.
